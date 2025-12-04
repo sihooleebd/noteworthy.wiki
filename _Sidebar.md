@@ -20,8 +20,8 @@
 ## Quick Links
 
 - [Repository](https://github.com/yourusername/noteworthy)
-- [Issues](https://github.com/yourusername/noteworthy/issues)
-- [License](https://github.com/yourusername/noteworthy/blob/main/LICENSE)
+- [Issues](https://github.com/sihooleebd/noteworthy/issues)
+- [License](https://github.com/sihooleebd/noteworthy/blob/main/LICENSE)
 
 ---
 
