@@ -7,9 +7,15 @@ This guide will help you get started with the Noteworthy framework.
 Before you begin, ensure you have the following installed:
 
 - **Typst** (v0.12.0+): [Install Typst](https://github.com/typst/typst#installation)
-- **PDF Merge Tool** (optional, for multi-chapter documents):
-  - macOS: `brew install poppler` (provides `pdfunite`)
+- **Python 3** with **tqdm**: `pip3 install tqdm` (for progress bars during build)
+- **Poppler** (provides `pdfinfo` for page counting):
+  - macOS: `brew install poppler`
   - Linux: `apt-get install poppler-utils`
+- **PDF Tool** (for merging and metadata):
+  - **Option 1** (recommended): `brew install pdftk-java` (macOS) or `apt-get install pdftk` (Linux)
+  - **Option 2** (fallback): Ghostscript is usually pre-installed on macOS/Linux
+  
+> **Note**: `pdftk-java` is required for adding PDF metadata (title, author) and clickable bookmarks/outline that appear in the PDF viewer sidebar for easy navigation.
 
 ## Installation
 
@@ -24,41 +30,10 @@ cd noteworthy
 
 ### Standard Build
 
-The easiest way to build your document is using the build script:
-
 ```bash
-# Standard build (generates output.pdf)
 python3 build.py
-
-# Keep individual chapter PDFs as archive
-python3 build.py --leave-individual
 ```
-
-This will:
-1. Compile the cover page, preface, and table of contents
-2. Compile each chapter and section individually
-3. Merge all PDFs into `output.pdf`
-4. Clean up temporary build files (unless `--leave-individual` is used)
-
-### Single File Compilation
-
-For quick testing or single-section compilation:
-
-```bash
-# Compile entire document
-typst compile main.typ output.pdf
-
-# Compile specific section
-typst compile renderer.typ --input target=01.01 section.pdf
-```
-
-### Live Preview
-
-Use Typst's watch mode for live updates:
-
-```bash
-typst watch main.typ output.pdf
-```
+Options are customizable inside the script. 
 
 ## Document Structure
 
@@ -68,8 +43,6 @@ Understanding the directory structure:
 noteworthy/
 ├── config.typ              # Framework configuration
 ├── build.py                # Build system
-├── renderer.typ            # Document processor
-├── main.typ                # Full document entry
 ├── content/                # Your content goes here
 │   ├── chapter 01/
 │   │   ├── 01.01.typ
